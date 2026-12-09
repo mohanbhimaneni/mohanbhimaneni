@@ -1,3 +1,5 @@
+import React from "react";
+
 const projects = [
   {
     number: "01",
