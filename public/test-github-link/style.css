@@ -1,0 +1,225 @@
+/* Blue and yellow are Python's own colours: the page exists to show a .py file. */
+:root {
+  color-scheme: light dark;
+  --band: #2b5b84;
+  --band-ink: #ffffff;
+  --yellow: #ffd43b;
+  --yellow-ink: #1c2b38;
+  --page: #ffffff;
+  --ink: #1c2b38;
+  --soft: #51626f;
+  --code-bg: #f1f5f9;
+  --edge: #cbd6df;
+  --link: #22567f;
+  --bad: #a8281c;
+  --none: #7a5200;
+  --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --band: #1f4565;
+    --page: #15202a;
+    --ink: #e4ebf1;
+    --soft: #a3b3c0;
+    --code-bg: #1d2b37;
+    --edge: #385063;
+    --link: #8fc3ec;
+    --bad: #ff9d92;
+    --none: #f2c14e;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.5 var(--sans);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wrap {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* Input band */
+
+header {
+  background: var(--band);
+  color: var(--band-ink);
+  padding-block: 1.75rem 2rem;
+}
+
+header :focus-visible { outline-color: var(--yellow); }
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1.25rem 3rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.375rem;
+}
+
+.link-row { display: flex; gap: 0.5rem; }
+
+#link {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #1c2b38;
+  font: 0.9375rem/1.5 var(--mono);
+}
+
+#link::placeholder { color: #647480; }
+
+button,
+::file-selector-button {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--yellow);
+  color: var(--yellow-ink);
+  font: 600 1rem/1.5 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+button:hover,
+::file-selector-button:hover { background: #ffe07a; }
+
+#csv {
+  max-width: 100%;
+  color: inherit;
+  font: inherit;
+}
+
+::file-selector-button { margin-right: 0.75rem; }
+
+/* Results */
+
+main { padding-block: 1.25rem 4rem; }
+
+#status {
+  min-height: 1.5rem;
+  margin: 0;
+  color: var(--soft);
+}
+
+section { margin-top: 2rem; }
+
+section p { margin: 0.25rem 0 0; max-width: 75ch; }
+
+h2 {
+  margin: 0;
+  font: 600 1.0625rem/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+a { color: var(--link); }
+h2 a { color: inherit; text-decoration-color: var(--edge); text-underline-offset: 0.2em; }
+h2 a:hover { text-decoration-color: currentColor; }
+
+.line {
+  margin-right: 0.5rem;
+  color: var(--soft);
+  font: 400 1rem/1.5 var(--sans);
+}
+
+.outcome { font-weight: 600; color: var(--bad); }
+.nofile .outcome,
+.partial .outcome { color: var(--none); }
+.message { color: var(--soft); overflow-wrap: anywhere; }
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin-top: 0.5rem;
+}
+
+.path { font-family: var(--mono); overflow-wrap: anywhere; }
+.count { color: var(--soft); }
+.open { margin-left: auto; }
+
+select {
+  max-width: 100%;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: var(--page);
+  color: var(--ink);
+  font: 0.9375rem/1.5 var(--mono);
+}
+
+.file {
+  display: flex;
+  max-height: 70vh;
+  margin-top: 0.5rem;
+  overflow: auto;
+  border-radius: 4px;
+  background: var(--code-bg);
+}
+
+.file pre {
+  margin: 0;
+  padding-block: 0.75rem;
+  font: 0.875rem/1.55 var(--mono);
+  tab-size: 4;
+}
+
+.numbers {
+  position: sticky;
+  left: 0;
+  flex: none;
+  padding-inline: 0.875rem;
+  background: var(--code-bg);
+  color: var(--soft);
+  text-align: right;
+  user-select: none;
+}
+
+.code { padding-right: 1rem; }
+
+#retry { margin-top: 2rem; }
+
+@media (max-width: 46rem) {
+  .inputs { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 30rem) {
+  .link-row { flex-direction: column; }
+  .wrap { padding-inline: 1rem; }
+}

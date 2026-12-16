@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub main.py viewer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Show the main.py of a GitHub repo</h1>
+      <div class="inputs">
+        <form id="link-form" novalidate>
+          <label for="link">One repo link</label>
+          <div class="link-row">
+            <input id="link" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+                   placeholder="https://github.com/username/repo-name">
+            <button type="submit">Show main.py</button>
+          </div>
+        </form>
+        <div class="csv">
+          <label for="csv">Or a CSV file with one column of links</label>
+          <input id="csv" type="file" accept=".csv,text/csv">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p id="status" role="status"></p>
+    <div id="results"></div>
+    <button id="retry" type="button" hidden></button>
+  </main>
+</body>
+</html>
